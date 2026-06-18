@@ -27,7 +27,9 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/angular/standalone';
-import { User } from '../../models/user';
+import { Student } from '../../models/student';
+import { User, UserRole } from '../../models/user';
+import { StudentService } from '../../services/student/student-service';
 import { UserService } from '../../services/user/user-service';
 
 type UserForm = Omit<User, 'id'>;
@@ -70,21 +72,35 @@ export class UserPage implements OnInit {
   @ViewChild(IonContent) content?: IonContent;
 
   users: User[] = [];
+  students: Student[] = [];
   form: UserForm = this.createEmptyForm();
   editingId: number | null = null;
-  readonly roles = ['ADMIN', 'GESTIONNAIRE', 'ENSEIGNANT', 'ETUDIANT'];
+  readonly roles: Array<{ value: UserRole; label: string }> = [
+    { value: 'admin', label: 'Admin' },
+    { value: 'enseignant', label: 'Enseignant' },
+    { value: 'eleve', label: 'Eleve' },
+  ];
 
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly studentService: StudentService,
+  ) {}
 
   ngOnInit(): void {
+    this.students = this.studentService.getAll();
     this.loadUsers();
   }
 
   saveUser(): void {
+    const payload = {
+      ...this.form,
+      studentId: this.form.role === 'eleve' ? this.form.studentId : undefined,
+    };
+
     if (this.editingId === null) {
-      this.userService.create(this.form);
+      this.userService.create(payload);
     } else {
-      this.userService.update({ id: this.editingId, ...this.form });
+      this.userService.update({ id: this.editingId, ...payload });
     }
 
     this.loadUsers();
@@ -115,15 +131,31 @@ export class UserPage implements OnInit {
     return '*'.repeat(Math.max(password.length, 6));
   }
 
+  getRoleLabel(role: UserRole): string {
+    return this.roles.find((item) => item.value === role)?.label ?? role;
+  }
+
+  getStudentLabel(studentId?: number): string {
+    if (!studentId) {
+      return '-';
+    }
+
+    const student = this.students.find((item) => item.id === studentId);
+    return student ? `${student.prenom} ${student.nom} (${student.matricule})` : '-';
+  }
+
   private loadUsers(): void {
     this.users = this.userService.getAll();
   }
 
   private createEmptyForm(): UserForm {
     return {
+      prenom: '',
+      nom: '',
       username: '',
       password: '',
-      role: '',
+      role: 'admin',
+      studentId: undefined,
     };
   }
 }
@@ -158,6 +190,7 @@ export class UserDetailPage implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
+  private readonly studentService = inject(StudentService);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -167,5 +200,31 @@ export class UserDetailPage implements OnInit {
 
   maskPassword(password: string): string {
     return '*'.repeat(Math.max(password.length, 6));
+  }
+
+  get roleLabel(): string {
+    if (!this.user) {
+      return '';
+    }
+
+    switch (this.user.role) {
+      case 'admin':
+        return 'Admin';
+      case 'enseignant':
+        return 'Enseignant';
+      case 'eleve':
+        return 'Eleve';
+      default:
+        return this.user.role;
+    }
+  }
+
+  get studentLabel(): string {
+    if (!this.user?.studentId) {
+      return '-';
+    }
+
+    const student = this.studentService.getById(this.user.studentId);
+    return student ? `${student.prenom} ${student.nom} (${student.matricule})` : '-';
   }
 }

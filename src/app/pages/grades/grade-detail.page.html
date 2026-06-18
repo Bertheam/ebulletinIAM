@@ -36,6 +36,18 @@
             {{ grade.note }}/20
           </ion-label>
         </ion-item>
+        <ion-item>
+          <ion-label>
+            <strong>Periode</strong><br />
+            {{ grade.periode }}
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <strong>Appreciation</strong><br />
+            {{ grade.appreciation || '-' }}
+          </ion-label>
+        </ion-item>
       </ion-list>
     </ion-card-content>
   </ion-card>

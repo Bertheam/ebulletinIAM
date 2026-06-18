@@ -18,6 +18,12 @@
       <form (ngSubmit)="saveUser()" class="user-form">
         <ion-list inset="true">
           <ion-item>
+            <ion-input [(ngModel)]="form.prenom" name="prenom" label="Prenom" labelPlacement="stacked" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.nom" name="nom" label="Nom" labelPlacement="stacked" required></ion-input>
+          </ion-item>
+          <ion-item>
             <ion-input [(ngModel)]="form.username" name="username" label="Nom d'utilisateur" labelPlacement="stacked" required></ion-input>
           </ion-item>
           <ion-item>
@@ -25,7 +31,14 @@
           </ion-item>
           <ion-item>
             <ion-select [(ngModel)]="form.role" name="role" label="Role" labelPlacement="stacked" interface="popover" required>
-              <ion-select-option *ngFor="let role of roles" [value]="role">{{ role }}</ion-select-option>
+              <ion-select-option *ngFor="let role of roles" [value]="role.value">{{ role.label }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item *ngIf="form.role === 'eleve'">
+            <ion-select [(ngModel)]="form.studentId" name="studentId" label="Etudiant associe" labelPlacement="stacked" interface="popover">
+              <ion-select-option *ngFor="let student of students" [value]="student.id">
+                {{ student.prenom }} {{ student.nom }} ({{ student.matricule }})
+              </ion-select-option>
             </ion-select>
           </ion-item>
         </ion-list>
@@ -54,19 +67,23 @@
       <div class="users-table-wrapper" *ngIf="users.length > 0">
         <ion-grid class="users-table">
           <ion-row class="table-header">
-            <ion-col size="4">Username</ion-col>
-            <ion-col size="2">Role</ion-col>
-            <ion-col size="3">Mot de passe</ion-col>
-            <ion-col size="3">Actions</ion-col>
+            <ion-col size="2.5">Nom complet</ion-col>
+            <ion-col size="2.5">Username</ion-col>
+            <ion-col size="1.5">Role</ion-col>
+            <ion-col size="2">Etudiant</ion-col>
+            <ion-col size="1.5">Mot de passe</ion-col>
+            <ion-col size="2">Actions</ion-col>
           </ion-row>
 
           <ion-row class="table-row" *ngFor="let user of users">
-            <ion-col size="4">
+            <ion-col size="2.5">{{ user.prenom }} {{ user.nom }}</ion-col>
+            <ion-col size="2.5">
               <a [routerLink]="['/user', user.id]" class="user-link">{{ user.username }}</a>
             </ion-col>
-            <ion-col size="2">{{ user.role }}</ion-col>
-            <ion-col size="3">{{ maskPassword(user.password) }}</ion-col>
-            <ion-col size="3" class="actions-col">
+            <ion-col size="1.5">{{ getRoleLabel(user.role) }}</ion-col>
+            <ion-col size="2">{{ getStudentLabel(user.studentId) }}</ion-col>
+            <ion-col size="1.5">{{ maskPassword(user.password) }}</ion-col>
+            <ion-col size="2" class="actions-col">
               <ion-button size="small" (click)="editUser(user)">Modifier</ion-button>
               <ion-button size="small" color="danger" fill="outline" (click)="deleteUser(user.id)">
                 Supprimer

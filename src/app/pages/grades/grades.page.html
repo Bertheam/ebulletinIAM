@@ -34,6 +34,12 @@
           <ion-item>
             <ion-input [(ngModel)]="form.note" name="note" label="Note" labelPlacement="stacked" type="number" min="0" max="20" step="0.01" required></ion-input>
           </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.periode" name="periode" label="Periode" labelPlacement="stacked" placeholder="Semestre 1" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-textarea [(ngModel)]="form.appreciation" name="appreciation" label="Appreciation" labelPlacement="stacked" rows="3"></ion-textarea>
+          </ion-item>
         </ion-list>
 
         <div class="actions">
@@ -60,19 +66,23 @@
       <div class="grades-table-wrapper" *ngIf="grades.length > 0">
         <ion-grid class="grades-table">
           <ion-row class="table-header">
-            <ion-col size="4">Etudiant</ion-col>
-            <ion-col size="3">Matiere</ion-col>
-            <ion-col size="2">Note</ion-col>
-            <ion-col size="3">Actions</ion-col>
+            <ion-col size="3">Etudiant</ion-col>
+            <ion-col size="2.5">Matiere</ion-col>
+            <ion-col size="1.5">Note</ion-col>
+            <ion-col size="2">Periode</ion-col>
+            <ion-col size="1.5">Appreciation</ion-col>
+            <ion-col size="1.5">Actions</ion-col>
           </ion-row>
 
           <ion-row class="table-row" *ngFor="let grade of grades">
-            <ion-col size="4">
+            <ion-col size="3">
               <a [routerLink]="['/grades', grade.id]" class="grade-link">{{ getStudentLabel(grade.studentId) }}</a>
             </ion-col>
-            <ion-col size="3">{{ getSubjectLabel(grade.subjectId) }}</ion-col>
-            <ion-col size="2">{{ grade.note }}/20</ion-col>
-            <ion-col size="3" class="actions-col">
+            <ion-col size="2.5">{{ getSubjectLabel(grade.subjectId) }}</ion-col>
+            <ion-col size="1.5">{{ grade.note }}/20</ion-col>
+            <ion-col size="2">{{ grade.periode }}</ion-col>
+            <ion-col size="1.5">{{ grade.appreciation || '-' }}</ion-col>
+            <ion-col size="1.5" class="actions-col">
               <ion-button size="small" (click)="editGrade(grade)">Modifier</ion-button>
               <ion-button size="small" color="danger" fill="outline" (click)="deleteGrade(grade.id)">
                 Supprimer

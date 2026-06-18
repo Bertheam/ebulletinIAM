@@ -1,58 +1,79 @@
 import { Injectable } from '@angular/core';
 import { ReportCard } from '../../models/report-card';
-import { getNextId, loadCollection, saveCollection } from '../shared/local-storage.util';
-
-const STORAGE_KEY = 'ebulletin.report-cards';
-const DEFAULT_REPORT_CARDS: ReportCard[] = [
-  { id: 1, studentId: 1, moyenne: 14.5, rang: 2, appreciation: 'Bon travail' },
-  { id: 2, studentId: 2, moyenne: 12.75, rang: 5, appreciation: 'Peut mieux faire' },
-];
 
 @Injectable({
   providedIn: 'root',
 })
 export class ReportCardService {
-  private reportCards: ReportCard[] = loadCollection(STORAGE_KEY, DEFAULT_REPORT_CARDS);
-  private nextId = getNextId(this.reportCards);
+  private readonly STORAGE_KEY = 'ebulletin_report_cards';
+  private readonly defaultReportCards: ReportCard[] = [
+    {
+      student: 'Amina Diop',
+      matricule: 'STU001',
+      classe: 'L3 GL',
+      moyenne: 14.5,
+      periode: 'Semestre 1',
+      rang: 2,
+      mention: 'Bien',
+      lines: [],
+    },
+    {
+      student: 'Moussa Fall',
+      matricule: 'STU002',
+      classe: 'L2 RT',
+      moyenne: 12.75,
+      periode: 'Semestre 1',
+      rang: 5,
+      mention: 'Assez bien',
+      lines: [],
+    },
+  ];
+
+  constructor() {
+    if (!localStorage.getItem(this.STORAGE_KEY)) {
+      this.save(this.defaultReportCards);
+    }
+  }
 
   getAll(): ReportCard[] {
-    return [...this.reportCards];
+    const data = localStorage.getItem(this.STORAGE_KEY);
+    return data ? (JSON.parse(data) as ReportCard[]) : [];
   }
 
   getById(id: number): ReportCard | undefined {
-    return this.reportCards.find((reportCard) => reportCard.id === id);
+    return this.getAll()[id];
   }
 
-  create(payload: Omit<ReportCard, 'id'>): ReportCard {
-    const reportCard: ReportCard = { id: this.nextId++, ...payload };
-    this.reportCards = [...this.reportCards, reportCard];
-    this.persist();
-    return reportCard;
+  create(payload: ReportCard): ReportCard {
+    const reportCards = this.getAll();
+    reportCards.push(payload);
+    this.save(reportCards);
+    return payload;
   }
 
-  update(updatedReportCard: ReportCard): ReportCard | undefined {
-    const index = this.reportCards.findIndex((reportCard) => reportCard.id === updatedReportCard.id);
-    if (index === -1) {
+  update(index: number, updatedReportCard: ReportCard): ReportCard | undefined {
+    const reportCards = this.getAll();
+    if (index < 0 || index >= reportCards.length) {
       return undefined;
     }
 
-    this.reportCards = this.reportCards.map((reportCard) =>
-      reportCard.id === updatedReportCard.id ? updatedReportCard : reportCard,
-    );
-    this.persist();
-    return this.reportCards[index];
+    reportCards[index] = updatedReportCard;
+    this.save(reportCards);
+    return updatedReportCard;
   }
 
   delete(id: number): boolean {
-    const initialLength = this.reportCards.length;
-    this.reportCards = this.reportCards.filter((reportCard) => reportCard.id !== id);
-    if (this.reportCards.length < initialLength) {
-      this.persist();
+    const reportCards = this.getAll();
+    if (id < 0 || id >= reportCards.length) {
+      return false;
     }
-    return this.reportCards.length < initialLength;
+
+    reportCards.splice(id, 1);
+    this.save(reportCards);
+    return true;
   }
 
-  private persist(): void {
-    saveCollection(STORAGE_KEY, this.reportCards);
+  private save(reportCards: ReportCard[]): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(reportCards));
   }
 }

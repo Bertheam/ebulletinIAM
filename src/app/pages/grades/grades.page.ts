@@ -24,6 +24,7 @@ import {
   IonRow,
   IonSelect,
   IonSelectOption,
+  IonTextarea,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular/standalone';
@@ -61,6 +62,7 @@ type GradeForm = Omit<Grade, 'id'>;
     IonRow,
     IonSelect,
     IonSelectOption,
+    IonTextarea,
     IonTitle,
     IonToolbar,
     RouterLink,
@@ -140,6 +142,8 @@ export class GradesPage implements OnInit {
       studentId: this.students[0]?.id ?? 0,
       subjectId: this.subjects[0]?.id ?? 0,
       note: 0,
+      appreciation: '',
+      periode: 'Semestre 1',
     };
   }
 }

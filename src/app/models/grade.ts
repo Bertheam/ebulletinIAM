@@ -3,4 +3,6 @@ export interface Grade {
   studentId: number;
   subjectId: number;
   note: number;
+  appreciation?: string;
+  periode: string;
 }
