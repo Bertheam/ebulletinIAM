@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/report-card"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail bulletin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+
+  <ion-card *ngIf="reportCard">
+    <ion-card-header>
+      <ion-card-title>{{ studentLabel }}</ion-card-title>
+      <ion-card-subtitle>Bulletin #{{ reportCard.id }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list lines="inset">
+        <ion-item>
+          <ion-label>
+            <strong>Etudiant</strong><br />
+            {{ studentLabel }}
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <strong>Moyenne</strong><br />
+            {{ reportCard.moyenne }}/20
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <strong>Rang</strong><br />
+            {{ reportCard.rang }}
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <strong>Appreciation</strong><br />
+            {{ reportCard.appreciation }}
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

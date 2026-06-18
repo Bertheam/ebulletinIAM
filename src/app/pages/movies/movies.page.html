@@ -1,0 +1,132 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Movies</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Recherche de films</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="search-bar-row">
+        <ion-searchbar
+          [(ngModel)]="searchQuery"
+          name="searchQuery"
+          placeholder="Rechercher un film, ex: batman"
+          (ngModelChange)="onSearchChange($event)"
+        ></ion-searchbar>
+      </div>
+      <ion-note>La recherche se lance automatiquement pendant la saisie.</ion-note>
+      <ion-note *ngIf="isLoading">Chargement des films...</ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+  <ion-note *ngIf="!isLoading && movies.length > 1">Plusieurs resultats trouves, affichage du premier.</ion-note>
+  <ion-note *ngIf="!isLoading && !errorMessage && !selectedMovie">Aucun film disponible.</ion-note>
+
+  <ion-card *ngIf="selectedMovie">
+    <a [routerLink]="['/movies', selectedMovie.id]" class="result-link">
+      <ion-img class="result-poster" [src]="selectedMovie.poster" [alt]="selectedMovie.title"></ion-img>
+    </a>
+
+    <ion-card-header>
+      <ion-card-title>
+        <a [routerLink]="['/movies', selectedMovie.id]" class="result-link">{{ selectedMovie.title }}</a>
+      </ion-card-title>
+      <ion-card-subtitle>Resultat principal</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="badge-row">
+        <ion-badge color="primary">{{ selectedMovie.year }}</ion-badge>
+        <ion-badge color="warning">{{ selectedMovie.rated }}</ion-badge>
+        <ion-badge color="medium">{{ selectedMovie.runtime }}</ion-badge>
+      </div>
+
+      <div class="chip-row">
+        <ion-chip *ngFor="let genre of genreChips" color="secondary" outline="true">
+          <ion-label>{{ genre }}</ion-label>
+        </ion-chip>
+      </div>
+
+      <ion-grid class="meta-grid">
+        <ion-row>
+          <ion-col size="12" sizeMd="6">
+            <ion-list inset="true" lines="inset">
+              <ion-item>
+                <ion-icon name="calendar-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Sortie</strong><br />
+                  {{ selectedMovie.released }}
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-icon name="videocam-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Realisateur</strong><br />
+                  {{ selectedMovie.director }}
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-icon name="pencil-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Scenariste</strong><br />
+                  {{ selectedMovie.writer }}
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Acteurs</strong><br />
+                  {{ selectedMovie.actors }}
+                </ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-col>
+
+          <ion-col size="12" sizeMd="6">
+            <ion-list inset="true" lines="inset">
+              <ion-item>
+                <ion-icon name="language-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Langue</strong><br />
+                  {{ selectedMovie.language }}
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-icon name="globe-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Pays</strong><br />
+                  {{ selectedMovie.country }}
+                </ion-label>
+              </ion-item>
+              <ion-item>
+                <ion-icon name="trophy-outline" slot="start"></ion-icon>
+                <ion-label>
+                  <strong>Recompenses</strong><br />
+                  {{ selectedMovie.awards }}
+                </ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-list inset="true" lines="none" class="plot-list">
+        <ion-item>
+          <ion-label>
+            <strong>Synopsis</strong><br />
+            {{ selectedMovie.plot }}
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

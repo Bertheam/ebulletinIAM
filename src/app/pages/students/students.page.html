@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Students</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId === null ? 'Ajouter un etudiant' : 'Modifier un etudiant' }}</ion-card-title>
+      <ion-card-subtitle>Formulaire avec composants Ionic</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="saveStudent()" class="student-form">
+        <ion-list inset="true">
+          <ion-item>
+            <ion-input [(ngModel)]="form.matricule" name="matricule" label="Matricule" labelPlacement="stacked" placeholder="STU001" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.nom" name="nom" label="Nom" labelPlacement="stacked" placeholder="Diop" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.prenom" name="prenom" label="Prenom" labelPlacement="stacked" placeholder="Amina" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.classe" name="classe" label="Classe" labelPlacement="stacked" placeholder="L3 GL" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.dateNaissance" name="dateNaissance" label="Date de naissance" labelPlacement="stacked" type="date" required></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <div class="actions">
+          <ion-button type="submit" expand="block">
+            {{ editingId === null ? 'Ajouter' : 'Mettre a jour' }}
+          </ion-button>
+          <ion-button type="button" expand="block" fill="outline" (click)="resetForm()" *ngIf="editingId !== null">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Liste des etudiants</ion-card-title>
+      <ion-card-subtitle>Affichage en tableau avec colonnes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-note *ngIf="students.length === 0">Aucun etudiant disponible.</ion-note>
+
+      <div class="students-table-wrapper" *ngIf="students.length > 0">
+        <ion-grid class="students-table">
+          <ion-row class="table-header">
+            <ion-col size="2">Matricule</ion-col>
+            <ion-col size="3">Nom complet</ion-col>
+            <ion-col size="2">Classe</ion-col>
+            <ion-col size="2.5">Date de naissance</ion-col>
+            <ion-col size="2.5">Actions</ion-col>
+          </ion-row>
+
+          <ion-row class="table-row" *ngFor="let student of students">
+            <ion-col size="2">{{ student.matricule }}</ion-col>
+            <ion-col size="3" class="cell-main">
+              <a [routerLink]="['/students', student.id]" class="student-link">
+                {{ student.nom }} {{ student.prenom }}
+              </a>
+            </ion-col>
+            <ion-col size="2">{{ student.classe }}</ion-col>
+            <ion-col size="2.5">{{ student.dateNaissance }}</ion-col>
+            <ion-col size="2.5" class="actions-col">
+              <ion-button size="small" (click)="editStudent(student)">Modifier</ion-button>
+              <ion-button size="small" color="danger" fill="outline" (click)="deleteStudent(student.id)">
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

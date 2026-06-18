@@ -1,0 +1,89 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Report Card</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId === null ? 'Ajouter un bulletin' : 'Modifier un bulletin' }}</ion-card-title>
+      <ion-card-subtitle>Formulaire avec composants Ionic</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="saveReportCard()" class="report-card-form">
+        <ion-list inset="true">
+          <ion-item>
+            <ion-select [(ngModel)]="form.studentId" name="studentId" label="Etudiant" labelPlacement="stacked" interface="popover" required>
+              <ion-select-option *ngFor="let student of students" [value]="student.id">
+                {{ student.prenom }} {{ student.nom }} ({{ student.matricule }})
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.moyenne" name="moyenne" label="Moyenne" labelPlacement="stacked" type="number" min="0" max="20" step="0.01" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.rang" name="rang" label="Rang" labelPlacement="stacked" type="number" min="1" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-textarea [(ngModel)]="form.appreciation" name="appreciation" label="Appreciation" labelPlacement="stacked" rows="3" required></ion-textarea>
+          </ion-item>
+        </ion-list>
+
+        <div class="actions">
+          <ion-button type="submit" expand="block">
+            {{ editingId === null ? 'Ajouter' : 'Mettre a jour' }}
+          </ion-button>
+          <ion-button type="button" expand="block" fill="outline" (click)="resetForm()" *ngIf="editingId !== null">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Liste des bulletins</ion-card-title>
+      <ion-card-subtitle>Affichage en tableau avec colonnes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-note *ngIf="reportCards.length === 0">Aucun bulletin disponible.</ion-note>
+
+      <div class="report-cards-table-wrapper" *ngIf="reportCards.length > 0">
+        <ion-grid class="report-cards-table">
+          <ion-row class="table-header">
+            <ion-col size="4">Etudiant</ion-col>
+            <ion-col size="2">Moyenne</ion-col>
+            <ion-col size="1.5">Rang</ion-col>
+            <ion-col size="2.5">Appreciation</ion-col>
+            <ion-col size="2">Actions</ion-col>
+          </ion-row>
+
+          <ion-row class="table-row" *ngFor="let reportCard of reportCards">
+            <ion-col size="4">
+              <a [routerLink]="['/report-card', reportCard.id]" class="report-card-link">
+                {{ getStudentLabel(reportCard.studentId) }}
+              </a>
+            </ion-col>
+            <ion-col size="2">{{ reportCard.moyenne }}/20</ion-col>
+            <ion-col size="1.5">{{ reportCard.rang }}</ion-col>
+            <ion-col size="2.5">{{ reportCard.appreciation }}</ion-col>
+            <ion-col size="2" class="actions-col">
+              <ion-button size="small" (click)="editReportCard(reportCard)">Modifier</ion-button>
+              <ion-button size="small" color="danger" fill="outline" (click)="deleteReportCard(reportCard.id)">
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

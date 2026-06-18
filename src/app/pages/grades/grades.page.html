@@ -1,0 +1,86 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Grades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId === null ? 'Ajouter une note' : 'Modifier une note' }}</ion-card-title>
+      <ion-card-subtitle>Formulaire avec composants Ionic</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="saveGrade()" class="grade-form">
+        <ion-list inset="true">
+          <ion-item>
+            <ion-select [(ngModel)]="form.studentId" name="studentId" label="Etudiant" labelPlacement="stacked" interface="popover" required>
+              <ion-select-option *ngFor="let student of students" [value]="student.id">
+                {{ student.prenom }} {{ student.nom }} ({{ student.matricule }})
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-select [(ngModel)]="form.subjectId" name="subjectId" label="Matiere" labelPlacement="stacked" interface="popover" required>
+              <ion-select-option *ngFor="let subject of subjects" [value]="subject.id">
+                {{ subject.libelle }} ({{ subject.code }})
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.note" name="note" label="Note" labelPlacement="stacked" type="number" min="0" max="20" step="0.01" required></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <div class="actions">
+          <ion-button type="submit" expand="block">
+            {{ editingId === null ? 'Ajouter' : 'Mettre a jour' }}
+          </ion-button>
+          <ion-button type="button" expand="block" fill="outline" (click)="resetForm()" *ngIf="editingId !== null">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Liste des notes</ion-card-title>
+      <ion-card-subtitle>Affichage en tableau avec colonnes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-note *ngIf="grades.length === 0">Aucune note disponible.</ion-note>
+
+      <div class="grades-table-wrapper" *ngIf="grades.length > 0">
+        <ion-grid class="grades-table">
+          <ion-row class="table-header">
+            <ion-col size="4">Etudiant</ion-col>
+            <ion-col size="3">Matiere</ion-col>
+            <ion-col size="2">Note</ion-col>
+            <ion-col size="3">Actions</ion-col>
+          </ion-row>
+
+          <ion-row class="table-row" *ngFor="let grade of grades">
+            <ion-col size="4">
+              <a [routerLink]="['/grades', grade.id]" class="grade-link">{{ getStudentLabel(grade.studentId) }}</a>
+            </ion-col>
+            <ion-col size="3">{{ getSubjectLabel(grade.subjectId) }}</ion-col>
+            <ion-col size="2">{{ grade.note }}/20</ion-col>
+            <ion-col size="3" class="actions-col">
+              <ion-button size="small" (click)="editGrade(grade)">Modifier</ion-button>
+              <ion-button size="small" color="danger" fill="outline" (click)="deleteGrade(grade.id)">
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

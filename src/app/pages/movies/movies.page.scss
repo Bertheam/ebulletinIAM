@@ -1,0 +1,45 @@
+.search-bar-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-bar-row ion-searchbar {
+  flex: 1 1 320px;
+  padding: 0;
+}
+
+.result-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.result-poster {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.meta-grid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.plot-list {
+  margin-top: 8px;
+}

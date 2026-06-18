@@ -1,0 +1,47 @@
+.report-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.report-cards-table-wrapper {
+  overflow-x: auto;
+}
+
+.report-cards-table {
+  min-width: 860px;
+}
+
+.table-header {
+  font-weight: 700;
+  border-bottom: 1px solid var(--ion-color-light-shade);
+}
+
+.table-row {
+  align-items: center;
+  border-bottom: 1px solid var(--ion-color-light);
+  padding: 8px 0;
+}
+
+.report-card-link {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.actions ion-button {
+  flex: 1 1 180px;
+}
+
+.actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

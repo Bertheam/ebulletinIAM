@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Subjects</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId === null ? 'Ajouter une matiere' : 'Modifier une matiere' }}</ion-card-title>
+      <ion-card-subtitle>Formulaire avec composants Ionic</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="saveSubject()" class="subject-form">
+        <ion-list inset="true">
+          <ion-item>
+            <ion-input [(ngModel)]="form.code" name="code" label="Code" labelPlacement="stacked" placeholder="MAT101" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.libelle" name="libelle" label="Libelle" labelPlacement="stacked" placeholder="Mathematiques" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.coefficient" name="coefficient" label="Coefficient" labelPlacement="stacked" type="number" min="1" required></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <div class="actions">
+          <ion-button type="submit" expand="block">
+            {{ editingId === null ? 'Ajouter' : 'Mettre a jour' }}
+          </ion-button>
+          <ion-button type="button" expand="block" fill="outline" (click)="resetForm()" *ngIf="editingId !== null">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Liste des matieres</ion-card-title>
+      <ion-card-subtitle>Affichage en tableau avec colonnes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-note *ngIf="subjects.length === 0">Aucune matiere disponible.</ion-note>
+
+      <div class="subjects-table-wrapper" *ngIf="subjects.length > 0">
+        <ion-grid class="subjects-table">
+          <ion-row class="table-header">
+            <ion-col size="3">Code</ion-col>
+            <ion-col size="4">Libelle</ion-col>
+            <ion-col size="2">Coefficient</ion-col>
+            <ion-col size="3">Actions</ion-col>
+          </ion-row>
+
+          <ion-row class="table-row" *ngFor="let subject of subjects">
+            <ion-col size="3">{{ subject.code }}</ion-col>
+            <ion-col size="4" class="cell-main">
+              <a [routerLink]="['/subjects', subject.id]" class="subject-link">{{ subject.libelle }}</a>
+            </ion-col>
+            <ion-col size="2">{{ subject.coefficient }}</ion-col>
+            <ion-col size="3" class="actions-col">
+              <ion-button size="small" (click)="editSubject(subject)">Modifier</ion-button>
+              <ion-button size="small" color="danger" fill="outline" (click)="deleteSubject(subject.id)">
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

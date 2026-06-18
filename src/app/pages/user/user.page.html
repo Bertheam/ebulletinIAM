@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Users</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId === null ? 'Ajouter un utilisateur' : 'Modifier un utilisateur' }}</ion-card-title>
+      <ion-card-subtitle>Formulaire avec composants Ionic</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="saveUser()" class="user-form">
+        <ion-list inset="true">
+          <ion-item>
+            <ion-input [(ngModel)]="form.username" name="username" label="Nom d'utilisateur" labelPlacement="stacked" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input [(ngModel)]="form.password" name="password" label="Mot de passe" labelPlacement="stacked" type="password" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-select [(ngModel)]="form.role" name="role" label="Role" labelPlacement="stacked" interface="popover" required>
+              <ion-select-option *ngFor="let role of roles" [value]="role">{{ role }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-list>
+
+        <div class="actions">
+          <ion-button type="submit" expand="block">
+            {{ editingId === null ? 'Ajouter' : 'Mettre a jour' }}
+          </ion-button>
+          <ion-button type="button" expand="block" fill="outline" (click)="resetForm()" *ngIf="editingId !== null">
+            Annuler
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Liste des utilisateurs</ion-card-title>
+      <ion-card-subtitle>Affichage en tableau avec colonnes</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-note *ngIf="users.length === 0">Aucun utilisateur disponible.</ion-note>
+
+      <div class="users-table-wrapper" *ngIf="users.length > 0">
+        <ion-grid class="users-table">
+          <ion-row class="table-header">
+            <ion-col size="4">Username</ion-col>
+            <ion-col size="2">Role</ion-col>
+            <ion-col size="3">Mot de passe</ion-col>
+            <ion-col size="3">Actions</ion-col>
+          </ion-row>
+
+          <ion-row class="table-row" *ngFor="let user of users">
+            <ion-col size="4">
+              <a [routerLink]="['/user', user.id]" class="user-link">{{ user.username }}</a>
+            </ion-col>
+            <ion-col size="2">{{ user.role }}</ion-col>
+            <ion-col size="3">{{ maskPassword(user.password) }}</ion-col>
+            <ion-col size="3" class="actions-col">
+              <ion-button size="small" (click)="editUser(user)">Modifier</ion-button>
+              <ion-button size="small" color="danger" fill="outline" (click)="deleteUser(user.id)">
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

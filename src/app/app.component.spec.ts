@@ -23,8 +23,8 @@ describe('AppComponent', () => {
     const app = fixture.nativeElement;
     const menuItems = app.querySelectorAll('ion-label');
     expect(menuItems.length).toEqual(12);
-    expect(menuItems[0].textContent).toContain('Inbox');
-    expect(menuItems[1].textContent).toContain('Outbox');
+    expect(menuItems[0].textContent).toContain('Dashboard');
+    expect(menuItems[1].textContent).toContain('Students');
   });
 
   it('should have urls', () => {
@@ -34,10 +34,10 @@ describe('AppComponent', () => {
     const menuItems = app.querySelectorAll('ion-item');
     expect(menuItems.length).toEqual(12);
     expect(menuItems[0].getAttribute('href')).toEqual(
-      '/folder/inbox'
+      '/folder/dashboard'
     );
     expect(menuItems[1].getAttribute('href')).toEqual(
-      '/folder/outbox'
+      '/folder/students'
     );
   });
 });
